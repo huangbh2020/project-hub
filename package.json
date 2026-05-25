@@ -1,0 +1,141 @@
+{
+  "name": "project-hub",
+  "displayName": "Project Hub",
+  "description": "Multi-project switcher with file context for AI coding assistants",
+  "version": "0.1.0",
+  "publisher": "huangbh",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onView:projectHub.projectList",
+    "onView:projectHub.fileTree"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "project-hub",
+          "title": "Project Hub",
+          "icon": "activity-bar.svg"
+        }
+      ]
+    },
+    "views": {
+      "project-hub": [
+        {
+          "id": "projectHub.projectList",
+          "name": "Projects"
+        },
+        {
+          "id": "projectHub.fileTree",
+          "name": "File Tree"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "projectHub.projectList",
+        "contents": "No projects added.\n[Add Project](command:projectHub.addProject)"
+      },
+      {
+        "view": "projectHub.fileTree",
+        "contents": "Select a project from the Projects view above."
+      }
+    ],
+    "commands": [
+      {
+        "command": "projectHub.selectProject",
+        "title": "Select Project",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "projectHub.addProject",
+        "title": "Add Project",
+        "icon": "$(add)"
+      },
+      {
+        "command": "projectHub.removeProject",
+        "title": "Remove Current Project",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "projectHub.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "projectHub.openFile",
+        "title": "Open File"
+      },
+      {
+        "command": "projectHub.revealInExplorer",
+        "title": "Reveal in File Explorer",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "projectHub.copyPath",
+        "title": "Copy Path",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "projectHub.copyRelativePath",
+        "title": "Copy Relative Path",
+        "icon": "$(copy)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "projectHub.addProject",
+          "when": "view == projectHub.projectList",
+          "group": "navigation@1"
+        },
+        {
+          "command": "projectHub.removeProject",
+          "when": "view == projectHub.projectList",
+          "group": "navigation@2"
+        },
+        {
+          "command": "projectHub.refresh",
+          "when": "view == projectHub.fileTree",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "projectHub.openFile",
+          "when": "view == projectHub.fileTree && viewItem == file",
+          "group": "navigation@1"
+        },
+        {
+          "command": "projectHub.revealInExplorer",
+          "when": "view == projectHub.fileTree",
+          "group": "1_open@1"
+        },
+        {
+          "command": "projectHub.copyPath",
+          "when": "view == projectHub.fileTree",
+          "group": "3_copy@1"
+        },
+        {
+          "command": "projectHub.copyRelativePath",
+          "when": "view == projectHub.fileTree",
+          "group": "3_copy@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
